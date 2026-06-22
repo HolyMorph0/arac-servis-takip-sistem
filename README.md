@@ -2,10 +2,6 @@
 
 JDK 25, JavaFX 25, Maven ve MySQL kullanılarak geliştirilen masaüstü araç servis yönetim uygulaması.
 
-Bu paket **v0.5 temiz tam proje paketidir**. Önceki patchlerde oluşan iç içe klasör, `.idea`, `target`, `srcs` gibi karışıklıklar temizlendi. IntelliJ IDEA'da doğrudan bu klasör açılarak geliştirmeye devam edilebilir.
-
-## Güncel Durum - v0.5
-
 - Temiz tek köklü Maven proje yapısı
 - Firma/tenant bazlı giriş sistemi
 - Dashboard
@@ -48,18 +44,7 @@ arac-servis-takip-sistemi/
 ├─ pom.xml
 ├─ README.md
 └─ .gitignore
-```
-
-GitHub'a gönderilecek ana dosyalar bunlardır. Aşağıdaki klasörler gönderilmemelidir:
-
-```text
-.idea/
-target/
-srcs/
-*.iml
-data/exports/
-data/uploads/
-```
+``
 
 ## Kurulum
 
