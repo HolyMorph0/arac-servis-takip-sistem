@@ -1,0 +1,696 @@
+/* ====== Base ====== */
+.root {
+    -fx-font-family: "Inter", "Segoe UI", Arial;
+    -fx-font-size: 13px;
+    -fx-background-color: #f5f7fb;
+
+    -fx-accent: #2563eb;
+    -fx-focus-color: rgba(37,99,235,0.55);
+    -fx-faint-focus-color: rgba(37,99,235,0.16);
+}
+
+/* ====== Containers (do NOT style all VBox/HBox) ====== */
+.border-pane, .stack-pane, .anchor-pane, .pane {
+    -fx-background-color: transparent;
+}
+
+/* ====== Card containers ====== */
+.card,
+#vehicleFormCard {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: rgba(148,163,184,0.55);
+    -fx-border-width: 1;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 18, 0.22, 0, 6);
+}
+
+/* Title hierarchy */
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0f172a;
+}
+
+/* ====== Buttons ====== */
+.button {
+    -fx-background-color: rgba(15,23,42,0.04);
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 600;
+    -fx-padding: 8 14;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(100,116,139,0.28);
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: rgba(15,23,42,0.07);
+}
+
+.button:pressed {
+    -fx-background-color: rgba(15,23,42,0.10);
+}
+
+.button:disabled {
+    -fx-opacity: 0.7;
+}
+
+/* Primary (add style class "primary") */
+.button.primary {
+    -fx-background-color: rgba(37,99,235,0.95);
+    -fx-text-fill: white;
+    -fx-border-color: rgba(37,99,235,0.95);
+}
+.button.primary:hover { -fx-background-color: rgba(37,99,235,1.0); }
+.button.primary:pressed { -fx-background-color: rgba(29,78,216,1.0); }
+
+/* Danger (add style class "danger") */
+.button.danger {
+    -fx-background-color: rgba(220,38,38,0.92);
+    -fx-text-fill: white;
+    -fx-border-color: rgba(220,38,38,0.95);
+}
+.button.danger:hover { -fx-background-color: rgba(220,38,38,1.0); }
+.button.danger:pressed { -fx-background-color: rgba(185,28,28,1.0); }
+
+/* Ghost (optional: refresh etc.) */
+.button.ghost {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(100,116,139,0.28);
+}
+.button.ghost:hover {
+    -fx-background-color: rgba(15,23,42,0.04);
+}
+
+/* ====== Inputs ====== */
+.text-field, .combo-box-base, .date-picker, .text-area, .password-field {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(100,116,139,0.35);
+    -fx-border-width: 1;
+    -fx-padding: 8 10;
+    -fx-text-fill: #0f172a;
+    -fx-prompt-text-fill: rgba(15,23,42,0.45);
+}
+
+.text-area .content {
+    -fx-background-color: transparent;
+}
+
+.text-field:focused, .combo-box-base:focused, .date-picker:focused, .text-area:focused, .password-field:focused {
+    -fx-border-color: rgba(37,99,235,0.85);
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.18), 14, 0.2, 0, 0);
+}
+
+/* ====== Labels ====== */
+.label { -fx-text-fill: #111827; }
+
+/* ====== TabPane ====== */
+.tab-pane { -fx-background-color: transparent; }
+
+.tab-pane .tab-header-area {
+    -fx-padding: 8 10 0 10;
+    -fx-background-color: transparent;
+}
+.tab-pane .tab-header-background { -fx-background-color: transparent; }
+
+.tab-pane .tab {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 8 14;
+    -fx-border-color: rgba(100,116,139,0.28);
+    -fx-border-width: 1 1 0 1;
+    -fx-border-radius: 10 10 0 0;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: #f1f5f9;
+    -fx-border-color: rgba(37,99,235,0.55);
+}
+.tab-pane .tab:hover {
+    -fx-background-color: rgba(15,23,42,0.04);
+}
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #111827;
+    -fx-font-weight: 800;
+}
+
+/* ====== TableView ====== */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(100,116,139,0.28);
+    -fx-border-width: 1;
+    -fx-padding: 6;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 12 12 0 0;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: #f1f5f9;
+    -fx-size: 38px;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 900;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 40px;
+}
+.table-row-cell:odd { -fx-background-color: #f8fafc; }
+.table-row-cell:hover { -fx-background-color: rgba(37,99,235,0.08); }
+.table-row-cell:selected { -fx-background-color: rgba(37,99,235,0.18); }
+
+.table-view .table-cell {
+    -fx-border-color: rgba(100,116,139,0.14);
+}
+
+/* ====== Scrollbars ====== */
+.scroll-bar:vertical,
+.scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+.scroll-bar .track {
+    -fx-background-color: rgba(15,23,42,0.06);
+    -fx-background-radius: 999;
+}
+.scroll-bar .thumb {
+    -fx-background-color: rgba(100,116,139,0.35);
+    -fx-background-radius: 999;
+}
+.scroll-bar .thumb:hover {
+    -fx-background-color: rgba(100,116,139,0.50);
+}
+/* ===== DatePicker Popup (Light) ===== */
+.date-picker-popup {
+    -fx-background-color: #ffffff;
+    -fx-border-color: rgba(100,116,139,0.25);
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.18), 22, 0.22, 0, 10);
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 10;
+    -fx-padding: 8 10;
+}
+.date-picker-popup .month-year-pane .label {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 800;
+}
+
+.date-picker-popup .spinner .button {
+    -fx-background-color: rgba(15,23,42,0.04);
+    -fx-border-color: rgba(100,116,139,0.20);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+.date-picker-popup .spinner .button:hover {
+    -fx-background-color: rgba(15,23,42,0.07);
+}
+
+.date-picker-popup .calendar-grid {
+    -fx-background-color: transparent;
+    -fx-padding: 8 4 4 4;
+}
+
+.date-picker-popup .day-name-cell {
+    -fx-text-fill: rgba(15,23,42,0.65);
+    -fx-font-weight: 700;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-radius: 10;
+    -fx-text-fill: #0f172a;
+}
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: rgba(37,99,235,0.10);
+}
+.date-picker-popup .day-cell:selected {
+    -fx-background-color: rgba(37,99,235,0.18);
+    -fx-text-fill: #0f172a;
+}
+.date-picker-popup .today {
+    -fx-border-color: rgba(37,99,235,0.55);
+    -fx-border-radius: 10;
+}
+/* ===== Tabs: cleaner, modern ===== */
+.tab-pane .tab {
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+
+.tab-pane .tab:selected {
+    -fx-border-width: 1;
+}
+/* ===== DatePicker Popup (Light) ===== */
+.date-picker-popup {
+    -fx-background-color: #ffffff;
+    -fx-border-color: rgba(100,116,139,0.25);
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.18), 22, 0.22, 0, 10);
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 10;
+    -fx-padding: 8 10;
+}
+.date-picker-popup .month-year-pane .label {
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 800;
+}
+
+.date-picker-popup .spinner .button {
+    -fx-background-color: rgba(15,23,42,0.04);
+    -fx-border-color: rgba(100,116,139,0.20);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+.date-picker-popup .spinner .button:hover {
+    -fx-background-color: rgba(15,23,42,0.07);
+}
+
+.date-picker-popup .calendar-grid {
+    -fx-background-color: transparent;
+    -fx-padding: 8 4 4 4;
+}
+
+.date-picker-popup .day-name-cell {
+    -fx-text-fill: rgba(15,23,42,0.65);
+    -fx-font-weight: 700;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-radius: 10;
+    -fx-text-fill: #0f172a;
+}
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: rgba(37,99,235,0.10);
+}
+.date-picker-popup .day-cell:selected {
+    -fx-background-color: rgba(37,99,235,0.18);
+    -fx-text-fill: #0f172a;
+}
+.date-picker-popup .today {
+    -fx-border-color: rgba(37,99,235,0.55);
+    -fx-border-radius: 10;
+}
+/* ===== DatePicker Popup - Extra polish (Light) ===== */
+
+/* soften the nav buttons */
+.date-picker-popup .spinner .button {
+    -fx-background-color: rgba(15,23,42,0.03);
+    -fx-border-color: rgba(100,116,139,0.14);
+    -fx-padding: 6 8;
+}
+.date-picker-popup .spinner .button:hover {
+    -fx-background-color: rgba(15,23,42,0.06);
+}
+
+/* soften day cell grid look */
+.date-picker-popup .day-cell {
+    -fx-border-color: rgba(100,116,139,0.12);
+    -fx-border-radius: 10;
+}
+.date-picker-popup .day-cell:disabled {
+    -fx-text-fill: rgba(15,23,42,0.35);
+}
+
+/* selected: cleaner */
+.date-picker-popup .day-cell:selected {
+    -fx-background-color: rgba(37,99,235,0.16);
+    -fx-text-fill: #0f172a;
+}
+/* ===== DatePicker: hide days from other months (Light) ===== */
+.date-picker-popup .day-cell.previous-month,
+.date-picker-popup .day-cell.next-month {
+    -fx-opacity: 0;        /* tamamen görünmesin */
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+
+.metric {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+/* ===== PATCH-02 Professional Shell (Light) ===== */
+.app-shell {
+    -fx-background-color: #eef2f7;
+}
+
+.top-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: rgba(148,163,184,0.35);
+    -fx-border-width: 0 0 1 0;
+}
+
+.app-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #0f172a;
+}
+
+.muted {
+    -fx-text-fill: rgba(15,23,42,0.62);
+}
+
+.sidebar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: rgba(148,163,184,0.35);
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-card,
+.sidebar-note {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: rgba(148,163,184,0.35);
+    -fx-padding: 12;
+}
+
+.sidebar-user {
+    -fx-font-weight: 900;
+    -fx-text-fill: #0f172a;
+}
+
+.sidebar-group-title {
+    -fx-font-size: 11px;
+    -fx-font-weight: 900;
+    -fx-text-fill: rgba(15,23,42,0.48);
+    -fx-padding: 8 0 0 2;
+}
+
+.side-button {
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #334155;
+    -fx-font-weight: 800;
+    -fx-padding: 11 14;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+}
+.side-button:hover {
+    -fx-background-color: rgba(37,99,235,0.08);
+    -fx-text-fill: #1d4ed8;
+}
+.side-button-active {
+    -fx-background-color: rgba(37,99,235,0.14);
+    -fx-border-color: rgba(37,99,235,0.32);
+    -fx-text-fill: #1d4ed8;
+}
+
+.content-shell {
+    -fx-background-color: #eef2f7;
+}
+
+.content-header {
+    -fx-background-color: transparent;
+}
+
+.content-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #0f172a;
+}
+
+.content-pane {
+    -fx-background-color: transparent;
+}
+
+.status-pill {
+    -fx-font-size: 12px;
+    -fx-font-weight: 900;
+    -fx-padding: 7 11;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+}
+.status-ok {
+    -fx-text-fill: #047857;
+    -fx-background-color: rgba(16,185,129,0.12);
+    -fx-border-color: rgba(16,185,129,0.28);
+}
+.status-error {
+    -fx-text-fill: #b91c1c;
+    -fx-background-color: rgba(239,68,68,0.12);
+    -fx-border-color: rgba(239,68,68,0.28);
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: rgba(15,23,42,0.55);
+    -fx-font-weight: 700;
+}
+
+/* ===== PATCH-03 Service Orders + UI polish (Light) ===== */
+.module-root {
+    -fx-background-color: transparent;
+}
+.toolbar-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: rgba(148,163,184,0.32);
+    -fx-padding: 10 12;
+}
+.kpi-row {
+    -fx-padding: 0 0 4 0;
+}
+.mini-kpi {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: rgba(148,163,184,0.32);
+    -fx-padding: 12 14;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 14, 0.18, 0, 5);
+}
+.table-card {
+    -fx-background-color: transparent;
+    -fx-padding: 0 8 0 0;
+}
+.work-split {
+    -fx-background-color: transparent;
+    -fx-padding: 12 0 0 0;
+}
+.split-pane-divider {
+    -fx-background-color: transparent;
+    -fx-padding: 0 4;
+}
+.form-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0 0 0 8;
+}
+.form-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.form-panel {
+    -fx-padding: 14;
+}
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-text-fill: rgba(15,23,42,0.70);
+}
+.strong {
+    -fx-font-weight: 900;
+}
+.info-strip {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-border-color: rgba(148,163,184,0.25);
+    -fx-padding: 10 12;
+}
+.form-message {
+    -fx-text-fill: #334155;
+    -fx-font-weight: 700;
+}
+.table-cell.badge-new,
+.table-cell.badge-inspection,
+.table-cell.badge-repair,
+.table-cell.badge-waiting,
+.table-cell.badge-completed,
+.table-cell.badge-delivered,
+.table-cell.badge-cancelled,
+.table-cell.priority-low,
+.table-cell.priority-normal,
+.table-cell.priority-high,
+.table-cell.priority-urgent {
+    -fx-alignment: CENTER;
+    -fx-font-weight: 900;
+}
+.table-cell.badge-new { -fx-text-fill: #1d4ed8; }
+.table-cell.badge-inspection { -fx-text-fill: #7c3aed; }
+.table-cell.badge-repair { -fx-text-fill: #0f766e; }
+.table-cell.badge-waiting { -fx-text-fill: #b45309; }
+.table-cell.badge-completed { -fx-text-fill: #047857; }
+.table-cell.badge-delivered { -fx-text-fill: #2563eb; }
+.table-cell.badge-cancelled { -fx-text-fill: #b91c1c; }
+.table-cell.priority-urgent { -fx-text-fill: #dc2626; }
+.table-cell.priority-high { -fx-text-fill: #b45309; }
+.table-cell.priority-normal { -fx-text-fill: #2563eb; }
+.table-cell.priority-low { -fx-text-fill: #64748b; }
+
+/* ===== PATCH-03A UI Stabilization (Light) ===== */
+.top-bar {
+    -fx-padding: 10 14;
+}
+.app-title {
+    -fx-font-size: 17px;
+}
+.sidebar {
+    -fx-background-color: #ffffff;
+}
+.side-button {
+    -fx-padding: 10 12;
+}
+.content-title {
+    -fx-font-size: 20px;
+}
+.content-pane {
+    -fx-padding: 0 12 12 12;
+}
+.module-root {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.toolbar-card {
+    -fx-padding: 9 10;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+}
+.work-split,
+.dashboard-split {
+    -fx-background-color: transparent;
+    -fx-padding: 12 0 0 0;
+}
+.work-split .split-pane-divider,
+.dashboard-split .split-pane-divider {
+    -fx-background-color: transparent;
+    -fx-padding: 0 4 0 4;
+}
+.module-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.module-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.form-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-padding: 0 0 0 8;
+}
+.form-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.form-panel {
+    -fx-padding: 13;
+    -fx-spacing: 9;
+}
+.compact-form {
+    -fx-padding: 12;
+}
+.field-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: 900;
+    -fx-text-fill: rgba(15,23,42,0.62);
+}
+.metric-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: rgba(148,163,184,0.32);
+    -fx-padding: 12 14;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.06), 14, 0.16, 0, 5);
+    -fx-min-height: 82;
+}
+.metric-card-wide {
+    -fx-min-height: 86;
+}
+.metric {
+    -fx-font-size: 25px;
+    -fx-font-weight: 900;
+}
+.table-view {
+    -fx-padding: 4;
+}
+.table-row-cell {
+    -fx-cell-size: 36px;
+}
+.table-row-cell:empty,
+.table-row-cell:empty:hover,
+.table-row-cell:empty:selected {
+    -fx-background-color: transparent;
+}
+.table-row-cell:empty .table-cell {
+    -fx-border-color: transparent;
+}
+.table-cell {
+    -fx-padding: 8 10;
+}
+.text-field, .combo-box-base, .date-picker, .text-area, .password-field {
+    -fx-padding: 7 10;
+}
+.text-area {
+    -fx-pref-row-count: 3;
+}
+.sidebar-note {
+    -fx-padding: 10;
+}
+.form-message {
+    -fx-text-fill: #334155;
+    -fx-font-weight: 700;
+}
+
+/* ===== PATCH-04 Service Order Items (Light) ===== */
+.items-card,
+.service-table-block {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: rgba(148,163,184,0.32);
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.05), 12, 0.16, 0, 4);
+}
+.items-card .table-view {
+    -fx-padding: 3;
+}
+.items-card .table-row-cell {
+    -fx-cell-size: 34px;
+}
+.item-info-strip {
+    -fx-background-color: #eff6ff;
+    -fx-border-color: rgba(37,99,235,0.18);
+}
+.table-cell.item-type-part,
+.table-cell.item-type-labor,
+.table-cell.item-type-service,
+.table-cell.item-type-other {
+    -fx-alignment: CENTER;
+    -fx-font-weight: 900;
+}
+.table-cell.item-type-part { -fx-text-fill: #2563eb; }
+.table-cell.item-type-labor { -fx-text-fill: #047857; }
+.table-cell.item-type-service { -fx-text-fill: #7c3aed; }
+.table-cell.item-type-other { -fx-text-fill: #b45309; }

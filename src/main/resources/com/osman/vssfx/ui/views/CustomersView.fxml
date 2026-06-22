@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.osman.vssfx.ui.controllers.CustomersController"
+            styleClass="module-root">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
+            <Label text="Ara:" styleClass="muted"/>
+            <TextField fx:id="searchField" promptText="ad / soyad / telefon / e-posta" HBox.hgrow="ALWAYS"/>
+            <Button text="Yenile" onAction="#onRefresh" styleClass="ghost"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.73" styleClass="work-split">
+            <TableView fx:id="table">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colFirstName" text="Ad" prefWidth="145"/>
+                    <TableColumn fx:id="colLastName" text="Soyad" prefWidth="145"/>
+                    <TableColumn fx:id="colPhone" text="Telefon" prefWidth="150"/>
+                    <TableColumn fx:id="colEmail" text="E-posta" prefWidth="220"/>
+                    <TableColumn fx:id="colCreatedAt" text="Oluşturma" prefWidth="155"/>
+                </columns>
+            </TableView>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="form-scroll">
+                <VBox fx:id="customerFormCard" id="customerFormCard" spacing="10" styleClass="form-panel card">
+                    <Label text="Müşteri Formu" styleClass="section-title"/>
+
+                    <Label text="Ad" styleClass="field-label"/>
+                    <TextField fx:id="firstNameField" promptText="Ad"/>
+                    <Label text="Soyad" styleClass="field-label"/>
+                    <TextField fx:id="lastNameField" promptText="Soyad"/>
+                    <Label text="Telefon" styleClass="field-label"/>
+                    <TextField fx:id="phoneField" promptText="Telefon (isteğe bağlı)"/>
+                    <Label text="E-posta" styleClass="field-label"/>
+                    <TextField fx:id="emailField" promptText="E-posta (isteğe bağlı)"/>
+
+                    <FlowPane hgap="8" vgap="8">
+                        <Button text="Ekle" onAction="#onAdd" styleClass="primary"/>
+                        <Button text="Güncelle" onAction="#onUpdate" styleClass="primary"/>
+                        <Button text="Sil" onAction="#onDelete" styleClass="danger"/>
+                        <Button text="Temizle" onAction="#onClear" styleClass="ghost"/>
+                    </FlowPane>
+
+                    <Label fx:id="msgLabel" wrapText="true" styleClass="form-message"/>
+                </VBox>
+            </ScrollPane>
+        </SplitPane>
+    </center>
+</BorderPane>

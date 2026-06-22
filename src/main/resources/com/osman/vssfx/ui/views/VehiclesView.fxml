@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.osman.vssfx.ui.controllers.VehiclesController"
+            styleClass="module-root">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
+            <Label text="Ara:" styleClass="muted"/>
+            <TextField fx:id="searchField" promptText="plaka / müşteri / marka / model / VIN" HBox.hgrow="ALWAYS"/>
+            <Button text="Yenile" onAction="#onRefresh" styleClass="ghost"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.72" styleClass="work-split">
+            <TableView fx:id="table">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colPlate" text="Plaka" prefWidth="110"/>
+                    <TableColumn fx:id="colCustomer" text="Müşteri" prefWidth="145"/>
+                    <TableColumn fx:id="colMake" text="Marka" prefWidth="115"/>
+                    <TableColumn fx:id="colModel" text="Model" prefWidth="115"/>
+                    <TableColumn fx:id="colYear" text="Yıl" prefWidth="70"/>
+                    <TableColumn fx:id="colKm" text="KM" prefWidth="90"/>
+                    <TableColumn fx:id="colStatus" text="Durum" prefWidth="105"/>
+                </columns>
+            </TableView>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="form-scroll">
+                <VBox fx:id="vehicleFormCard" id="vehicleFormCard" spacing="10" styleClass="form-panel card">
+                    <Label text="Araç Formu" styleClass="section-title"/>
+
+                    <Label text="Müşteri" styleClass="field-label"/>
+                    <ComboBox fx:id="customerBox" maxWidth="Infinity" promptText="Müşteri seçin"/>
+
+                    <Label text="Plaka" styleClass="field-label"/>
+                    <TextField fx:id="plateField" promptText="Plaka"/>
+                    <Label text="VIN / Şasi No" styleClass="field-label"/>
+                    <TextField fx:id="vinField" promptText="VIN / Şasi No (opsiyonel)"/>
+
+                    <HBox spacing="10">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Marka" styleClass="field-label"/>
+                            <TextField fx:id="makeField" promptText="Marka"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Model" styleClass="field-label"/>
+                            <TextField fx:id="modelField" promptText="Model"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Yıl" styleClass="field-label"/>
+                            <TextField fx:id="yearField" promptText="Yıl"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="KM" styleClass="field-label"/>
+                            <TextField fx:id="kmField" promptText="KM"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="Renk" styleClass="field-label"/>
+                    <TextField fx:id="colorField" promptText="Renk (opsiyonel)"/>
+                    <Label text="Durum" styleClass="field-label"/>
+                    <ComboBox fx:id="statusBox" promptText="Durum"/>
+                    <Label text="Servise Giriş" styleClass="field-label"/>
+                    <DatePicker fx:id="serviceDatePicker" promptText="Servise giriş tarihi"/>
+                    <Label text="Notlar" styleClass="field-label"/>
+                    <TextArea fx:id="notesArea" promptText="Notlar" prefRowCount="3"/>
+
+                    <FlowPane hgap="8" vgap="8">
+                        <Button text="Ekle" onAction="#onAdd" styleClass="primary"/>
+                        <Button text="Güncelle" onAction="#onUpdate" styleClass="primary"/>
+                        <Button text="Sil" onAction="#onDelete" styleClass="danger"/>
+                        <Button text="Temizle" onAction="#onClear" styleClass="ghost"/>
+                    </FlowPane>
+
+                    <Label fx:id="msgLabel" wrapText="true" styleClass="form-message"/>
+                </VBox>
+            </ScrollPane>
+        </SplitPane>
+    </center>
+</BorderPane>

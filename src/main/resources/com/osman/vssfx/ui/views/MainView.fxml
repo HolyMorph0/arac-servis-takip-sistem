@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.osman.vssfx.ui.controllers.MainController"
+            styleClass="app-shell">
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" styleClass="top-bar">
+            <padding><Insets top="10" right="14" bottom="10" left="14"/></padding>
+            <VBox spacing="1">
+                <Label text="Araç Servis Takip Sistemi" styleClass="app-title"/>
+                <Label text="Servis operasyonları ve müşteri araç yönetimi" styleClass="muted"/>
+            </VBox>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label fx:id="dbStatusLabel" text="DB Kontrol" styleClass="status-pill"/>
+            <Label text="Tema:" styleClass="muted"/>
+            <ComboBox fx:id="themeBox" prefWidth="120"/>
+            <Button text="Çıkış" onAction="#onLogout" styleClass="ghost"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="9" styleClass="sidebar" prefWidth="220" minWidth="210" maxWidth="230">
+            <padding><Insets top="16" right="12" bottom="14" left="12"/></padding>
+
+            <VBox spacing="3" styleClass="sidebar-card">
+                <Label text="Aktif Oturum" styleClass="muted"/>
+                <Label fx:id="userEmailLabel" text="admin@demo.com" styleClass="sidebar-user" wrapText="true"/>
+                <Label fx:id="userRoleLabel" text="Servis Yöneticisi" styleClass="muted"/>
+                <Label fx:id="tenantLabel" text="Firma/Tenant: 1" styleClass="muted"/>
+            </VBox>
+
+            <Separator/>
+
+            <Label text="ANA MENÜ" styleClass="sidebar-group-title"/>
+            <Button fx:id="dashboardBtn" text="Dashboard" maxWidth="Infinity" onAction="#onOpenDashboard" styleClass="side-button"/>
+            <Button fx:id="customersBtn" text="Müşteriler" maxWidth="Infinity" onAction="#onOpenCustomers" styleClass="side-button"/>
+            <Button fx:id="vehiclesBtn" text="Araçlar" maxWidth="Infinity" onAction="#onOpenVehicles" styleClass="side-button"/>
+            <Button fx:id="serviceOrdersBtn" text="İş Emirleri" maxWidth="Infinity" onAction="#onOpenServiceOrders" styleClass="side-button"/>
+            <Button fx:id="maintenanceBtn" text="Bakım Kayıtları" maxWidth="Infinity" onAction="#onOpenMaintenance" styleClass="side-button"/>
+
+            <Label text="OPERASYON" styleClass="sidebar-group-title"/>
+            <Button fx:id="driversBtn" text="Sürücüler" maxWidth="Infinity" onAction="#onOpenDrivers" styleClass="side-button"/>
+            <Button fx:id="assignmentsBtn" text="Zimmetler" maxWidth="Infinity" onAction="#onOpenAssignments" styleClass="side-button"/>
+
+            <Pane VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="4" styleClass="sidebar-note">
+                <Label text="v0.5" styleClass="sidebar-group-title"/>
+                <Label text="PDF servis formu eklendi. Sonraki aşama: QR bakım kartı, ödeme ve rapor ekranları." wrapText="true" styleClass="muted"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane styleClass="content-shell">
+            <top>
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="content-header">
+                    <padding><Insets top="12" right="18" bottom="8" left="18"/></padding>
+                    <Label fx:id="viewTitleLabel" text="Dashboard" styleClass="content-title"/>
+                    <Pane HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </top>
+            <center>
+                <StackPane fx:id="contentPane" styleClass="content-pane">
+                    <padding><Insets top="0" right="12" bottom="12" left="12"/></padding>
+                </StackPane>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

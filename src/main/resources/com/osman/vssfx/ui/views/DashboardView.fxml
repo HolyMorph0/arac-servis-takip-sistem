@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.osman.vssfx.ui.controllers.DashboardController"
+            styleClass="module-root">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
+            <Label text="Genel Durum" styleClass="section-title"/>
+            <Label text="Güncel servis, araç ve maliyet özeti" styleClass="muted"/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Yenile" onAction="#onRefresh" styleClass="ghost"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="module-scroll">
+            <VBox spacing="12" fillWidth="true">
+                <padding><Insets top="12" right="2" bottom="10" left="2"/></padding>
+
+                <GridPane hgap="12" vgap="12" styleClass="dashboard-grid">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                        <ColumnConstraints percentWidth="25" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label text="Toplam Araç" styleClass="muted"/>
+                        <Label fx:id="totalVehiclesLabel" text="0" styleClass="metric"/>
+                    </VBox>
+                    <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label text="Aktif Araç" styleClass="muted"/>
+                        <Label fx:id="activeVehiclesLabel" text="0" styleClass="metric"/>
+                    </VBox>
+                    <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <Label text="Bakımda" styleClass="muted"/>
+                        <Label fx:id="inServiceVehiclesLabel" text="0" styleClass="metric"/>
+                    </VBox>
+                    <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                        <Label text="Zimmetli" styleClass="muted"/>
+                        <Label fx:id="assignedVehiclesLabel" text="0" styleClass="metric"/>
+                    </VBox>
+
+                    <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label text="Müşteri" styleClass="muted"/>
+                        <Label fx:id="totalCustomersLabel" text="0" styleClass="metric"/>
+                    </VBox>
+                    <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label text="Sürücü" styleClass="muted"/>
+                        <Label fx:id="totalDriversLabel" text="0" styleClass="metric"/>
+                    </VBox>
+                    <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                        <Label text="Aktif Zimmet" styleClass="muted"/>
+                        <Label fx:id="activeAssignmentsLabel" text="0" styleClass="metric"/>
+                    </VBox>
+                    <VBox styleClass="metric-card" spacing="5" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                        <Label text="Bakım Kaydı" styleClass="muted"/>
+                        <Label fx:id="totalMaintenanceLabel" text="0" styleClass="metric"/>
+                    </VBox>
+
+                    <VBox styleClass="metric-card metric-card-wide" spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2">
+                        <Label text="Toplam Bakım Maliyeti" styleClass="muted"/>
+                        <Label fx:id="totalCostLabel" text="0 ₺" styleClass="metric"/>
+                    </VBox>
+                </GridPane>
+
+                <SplitPane dividerPositions="0.5" styleClass="dashboard-split" VBox.vgrow="ALWAYS">
+                    <VBox spacing="8" styleClass="card">
+                        <Label text="Son Bakım Kayıtları" styleClass="section-title"/>
+                        <TableView fx:id="latestMaintenanceTable" prefHeight="250" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colMaintPlate" text="Plaka" prefWidth="105"/>
+                                <TableColumn fx:id="colMaintDate" text="Tarih" prefWidth="105"/>
+                                <TableColumn fx:id="colMaintType" text="Bakım Türü" prefWidth="185"/>
+                                <TableColumn fx:id="colMaintCost" text="Tutar" prefWidth="110"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <VBox spacing="8" styleClass="card">
+                        <Label text="Bakımda Olan Araçlar" styleClass="section-title"/>
+                        <TableView fx:id="inServiceTable" prefHeight="250" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colServicePlate" text="Plaka" prefWidth="105"/>
+                                <TableColumn fx:id="colServiceVehicle" text="Araç" prefWidth="165"/>
+                                <TableColumn fx:id="colServiceCustomer" text="Müşteri" prefWidth="155"/>
+                                <TableColumn fx:id="colServiceDate" text="Servise Giriş" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </SplitPane>
+
+                <Label fx:id="msgLabel" wrapText="true" styleClass="form-message"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.osman.vssfx.ui.controllers.DriversController"
+            styleClass="module-root">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
+            <Label text="Ara:" styleClass="muted"/>
+            <TextField fx:id="searchField" promptText="ad / telefon / ehliyet" HBox.hgrow="ALWAYS"/>
+            <Button text="Yenile" onAction="#onRefresh" styleClass="ghost"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.74" styleClass="work-split">
+            <TableView fx:id="table">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colName" text="Sürücü" prefWidth="190"/>
+                    <TableColumn fx:id="colPhone" text="Telefon" prefWidth="150"/>
+                    <TableColumn fx:id="colLicense" text="Ehliyet No" prefWidth="150"/>
+                    <TableColumn fx:id="colStatus" text="Durum" prefWidth="110"/>
+                </columns>
+            </TableView>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="form-scroll">
+                <VBox spacing="10" styleClass="form-panel card">
+                    <Label text="Sürücü Formu" styleClass="section-title"/>
+                    <Label text="Ad" styleClass="field-label"/>
+                    <TextField fx:id="firstNameField" promptText="Ad"/>
+                    <Label text="Soyad" styleClass="field-label"/>
+                    <TextField fx:id="lastNameField" promptText="Soyad"/>
+                    <Label text="Telefon" styleClass="field-label"/>
+                    <TextField fx:id="phoneField" promptText="Telefon"/>
+                    <Label text="Ehliyet No" styleClass="field-label"/>
+                    <TextField fx:id="licenseField" promptText="Ehliyet No"/>
+                    <Label text="Durum" styleClass="field-label"/>
+                    <ComboBox fx:id="statusBox" promptText="Durum"/>
+                    <Label text="Notlar" styleClass="field-label"/>
+                    <TextArea fx:id="notesArea" promptText="Notlar" prefRowCount="4" wrapText="true"/>
+                    <FlowPane hgap="8" vgap="8">
+                        <Button text="Ekle" onAction="#onAdd" styleClass="primary"/>
+                        <Button text="Güncelle" onAction="#onUpdate" styleClass="primary"/>
+                        <Button text="Sil" onAction="#onDelete" styleClass="danger"/>
+                        <Button text="Temizle" onAction="#onClear" styleClass="ghost"/>
+                    </FlowPane>
+                    <Label fx:id="msgLabel" wrapText="true" styleClass="form-message"/>
+                </VBox>
+            </ScrollPane>
+        </SplitPane>
+    </center>
+</BorderPane>

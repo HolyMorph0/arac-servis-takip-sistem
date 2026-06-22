@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.osman.vssfx.ui.controllers.MaintenanceController"
+            styleClass="module-root">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
+            <Label text="Araç:" styleClass="muted"/>
+            <ComboBox fx:id="vehicleBox" prefWidth="360" promptText="Araç seçin..."/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Button text="Yenile" onAction="#onRefresh" styleClass="ghost"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.74" styleClass="work-split">
+            <TableView fx:id="table">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colDate" text="Tarih" prefWidth="115"/>
+                    <TableColumn fx:id="colType" text="Bakım Türü" prefWidth="180"/>
+                    <TableColumn fx:id="colKm" text="KM" prefWidth="95"/>
+                    <TableColumn fx:id="colCost" text="Tutar" prefWidth="105"/>
+                    <TableColumn fx:id="colDesc" text="Açıklama" prefWidth="285"/>
+                </columns>
+            </TableView>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="form-scroll">
+                <VBox fx:id="formCard" id="maintenanceFormCard" spacing="10" styleClass="form-panel card">
+                    <Label text="Bakım Kaydı" styleClass="section-title"/>
+
+                    <Label text="Tarih" styleClass="field-label"/>
+                    <DatePicker fx:id="datePicker" promptText="Tarih"/>
+                    <Label text="Bakım Türü" styleClass="field-label"/>
+                    <TextField fx:id="typeField" promptText="Bakım türü (örn: Yağ değişimi)"/>
+
+                    <HBox spacing="10">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="KM" styleClass="field-label"/>
+                            <TextField fx:id="kmField" promptText="KM"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Tutar" styleClass="field-label"/>
+                            <TextField fx:id="costField" promptText="Tutar (₺)"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="Açıklama" styleClass="field-label"/>
+                    <TextArea fx:id="descArea" promptText="Açıklama" prefRowCount="4" wrapText="true"/>
+
+                    <FlowPane hgap="8" vgap="8">
+                        <Button text="Ekle" onAction="#onAdd" styleClass="primary"/>
+                        <Button text="Güncelle" onAction="#onUpdate" styleClass="primary"/>
+                        <Button text="Sil" onAction="#onDelete" styleClass="danger"/>
+                        <Button text="Temizle" onAction="#onClear" styleClass="ghost"/>
+                    </FlowPane>
+
+                    <Label fx:id="msgLabel" wrapText="true" styleClass="form-message"/>
+                </VBox>
+            </ScrollPane>
+        </SplitPane>
+    </center>
+</BorderPane>

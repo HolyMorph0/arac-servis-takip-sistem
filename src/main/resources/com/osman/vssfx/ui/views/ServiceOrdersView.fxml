@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.osman.vssfx.ui.controllers.ServiceOrdersController"
+            styleClass="module-root">
+
+    <top>
+        <VBox spacing="10">
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
+                <Label text="Ara:" styleClass="muted"/>
+                <TextField fx:id="searchField"
+                           promptText="iş emri no / plaka / müşteri / durum / açıklama"
+                           HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="statusFilterBox" prefWidth="170"/>
+                <Button text="Yenile" onAction="#onRefresh" styleClass="ghost"/>
+            </HBox>
+
+            <HBox spacing="10" styleClass="kpi-row">
+                <VBox spacing="3" styleClass="mini-kpi" HBox.hgrow="ALWAYS">
+                    <Label text="Toplam İş Emri" styleClass="muted"/>
+                    <Label fx:id="totalOrdersLabel" text="0" styleClass="metric"/>
+                </VBox>
+                <VBox spacing="3" styleClass="mini-kpi" HBox.hgrow="ALWAYS">
+                    <Label text="Açık İş" styleClass="muted"/>
+                    <Label fx:id="openOrdersLabel" text="0" styleClass="metric"/>
+                </VBox>
+                <VBox spacing="3" styleClass="mini-kpi" HBox.hgrow="ALWAYS">
+                    <Label text="Parça Bekleyen" styleClass="muted"/>
+                    <Label fx:id="waitingPartLabel" text="0" styleClass="metric"/>
+                </VBox>
+                <VBox spacing="3" styleClass="mini-kpi" HBox.hgrow="ALWAYS">
+                    <Label text="Tamamlanan" styleClass="muted"/>
+                    <Label fx:id="completedLabel" text="0" styleClass="metric"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.72" styleClass="work-split">
+            <VBox spacing="10" styleClass="table-card">
+                <VBox spacing="8" styleClass="service-table-block" VBox.vgrow="ALWAYS">
+                    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colOrderNo" text="İş Emri" prefWidth="105"/>
+                            <TableColumn fx:id="colCustomer" text="Müşteri" prefWidth="118"/>
+                            <TableColumn fx:id="colVehicle" text="Araç" prefWidth="148"/>
+                            <TableColumn fx:id="colOpened" text="Açılış" prefWidth="112"/>
+                            <TableColumn fx:id="colPromised" text="Teslim" prefWidth="112"/>
+                            <TableColumn fx:id="colStatus" text="Durum" prefWidth="108"/>
+                            <TableColumn fx:id="colPriority" text="Öncelik" prefWidth="76"/>
+                            <TableColumn fx:id="colTotal" text="Tutar" prefWidth="96"/>
+                            <TableColumn fx:id="colPayment" text="Ödeme" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="8" styleClass="items-card" minHeight="210" prefHeight="250" maxHeight="310">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label text="Parça / İşçilik Kalemleri" styleClass="section-title"/>
+                            <Label fx:id="selectedOrderLabel" text="İş emri seçilmedi" styleClass="muted"/>
+                        </VBox>
+                        <VBox spacing="2" alignment="CENTER_RIGHT">
+                            <Label fx:id="itemCountLabel" text="0 kalem" styleClass="strong"/>
+                            <Label fx:id="itemTotalsLabel" text="Parça: ₺0,00 • İşçilik: ₺0,00" styleClass="muted"/>
+                        </VBox>
+                    </HBox>
+                    <TableView fx:id="itemsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colItemType" text="Tür" prefWidth="82"/>
+                            <TableColumn fx:id="colItemDescription" text="Açıklama" prefWidth="260"/>
+                            <TableColumn fx:id="colItemQty" text="Miktar" prefWidth="82"/>
+                            <TableColumn fx:id="colItemUnit" text="Birim" prefWidth="100"/>
+                            <TableColumn fx:id="colItemTotal" text="Toplam" prefWidth="110"/>
+                            <TableColumn fx:id="colItemStock" text="Stok" prefWidth="90"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="form-scroll">
+                <VBox spacing="12" styleClass="form-panel card compact-form">
+                    <Label text="Servis İş Emri" styleClass="section-title"/>
+                    <Label text="Araç kabulden teslimata kadar servis sürecini yönetin." wrapText="true" styleClass="muted"/>
+
+                    <Label text="İş Emri No" styleClass="field-label"/>
+                    <TextField fx:id="orderNoField" promptText="Otomatik oluşturulur" editable="false"/>
+
+                    <Label text="Müşteri" styleClass="field-label"/>
+                    <ComboBox fx:id="customerBox" promptText="Müşteri seç" maxWidth="Infinity"/>
+
+                    <Label text="Araç" styleClass="field-label"/>
+                    <ComboBox fx:id="vehicleBox" promptText="Araç seç" maxWidth="Infinity"/>
+
+                    <HBox spacing="10">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Tahmini Teslim" styleClass="field-label"/>
+                            <DatePicker fx:id="promisedPicker" promptText="Tarih" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="KM" styleClass="field-label"/>
+                            <TextField fx:id="kmField" promptText="Araç KM"/>
+                        </VBox>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Durum" styleClass="field-label"/>
+                            <ComboBox fx:id="statusBox" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Öncelik" styleClass="field-label"/>
+                            <ComboBox fx:id="priorityBox" maxWidth="Infinity"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="Yakıt Seviyesi" styleClass="field-label"/>
+                    <ComboBox fx:id="fuelBox" promptText="Seçiniz" maxWidth="Infinity"/>
+
+                    <Label text="Müşteri Şikayeti / Talep" styleClass="field-label"/>
+                    <TextArea fx:id="complaintArea" promptText="Örn: Fren pedalında titreme var, yağ bakım zamanı geldi..." prefRowCount="3" wrapText="true"/>
+
+                    <Label text="Servis Notu" styleClass="field-label"/>
+                    <TextArea fx:id="notesArea" promptText="Usta notları / kontrol sonucu / müşteri onayı..." prefRowCount="3" wrapText="true"/>
+
+                    <VBox spacing="4" styleClass="info-strip">
+                        <Label fx:id="totalInfoLabel" text="Toplam: ₺0,00" styleClass="strong" wrapText="true"/>
+                        <Label fx:id="paymentInfoLabel" text="Ödeme: Bekliyor" styleClass="muted"/>
+                    </VBox>
+
+                    <Button fx:id="pdfBtn" text="PDF Servis Formu Oluştur" onAction="#onExportPdf" styleClass="primary" maxWidth="Infinity"/>
+
+                    <HBox spacing="8">
+                        <Button text="Ekle" onAction="#onAdd" styleClass="primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button fx:id="updateBtn" text="Güncelle" onAction="#onUpdate" styleClass="primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    </HBox>
+                    <HBox spacing="8">
+                        <Button fx:id="completeBtn" text="Tamamla" onAction="#onComplete" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button fx:id="deliverBtn" text="Teslim Et" onAction="#onDeliver" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    </HBox>
+                    <HBox spacing="8">
+                        <Button fx:id="deleteBtn" text="Sil" onAction="#onDelete" styleClass="danger" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Temizle" onAction="#onClear" styleClass="ghost" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <Label text="Parça / İşçilik Kalemi" styleClass="section-title"/>
+                    <Label text="Seçili iş emrine maliyet kalemi ekleyin. Parça kalemlerinde stok otomatik düşer." wrapText="true" styleClass="muted"/>
+
+                    <HBox spacing="10">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Tür" styleClass="field-label"/>
+                            <ComboBox fx:id="itemTypeBox" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Parça" styleClass="field-label"/>
+                            <ComboBox fx:id="partBox" promptText="Stoktan seç" maxWidth="Infinity"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="Açıklama" styleClass="field-label"/>
+                    <TextField fx:id="itemDescriptionField" promptText="Örn: Motor yağı, yağ filtresi, genel bakım işçiliği"/>
+
+                    <HBox spacing="10">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Miktar" styleClass="field-label"/>
+                            <TextField fx:id="itemQuantityField" promptText="1"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Birim Fiyat" styleClass="field-label"/>
+                            <TextField fx:id="itemUnitPriceField" promptText="0"/>
+                        </VBox>
+                    </HBox>
+
+                    <VBox spacing="4" styleClass="info-strip item-info-strip">
+                        <Label fx:id="itemPreviewLabel" text="Kalem toplamı: ₺0,00" styleClass="strong"/>
+                        <Label fx:id="partStockLabel" text="Stok: -" styleClass="muted"/>
+                    </VBox>
+
+                    <HBox spacing="8">
+                        <Button fx:id="itemAddBtn" text="Kalem Ekle" onAction="#onAddItem" styleClass="primary" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button fx:id="itemUpdateBtn" text="Güncelle" onAction="#onUpdateItem" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    </HBox>
+                    <HBox spacing="8">
+                        <Button fx:id="itemDeleteBtn" text="Kalem Sil" onAction="#onDeleteItem" styleClass="danger" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Button text="Kalemi Temizle" onAction="#onClearItem" styleClass="ghost" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                    </HBox>
+
+                    <Label fx:id="msgLabel" text="" wrapText="true" styleClass="form-message"/>
+                </VBox>
+            </ScrollPane>
+        </SplitPane>
+    </center>
+</BorderPane>

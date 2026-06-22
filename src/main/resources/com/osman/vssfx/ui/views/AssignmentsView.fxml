@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.osman.vssfx.ui.controllers.AssignmentsController"
+            styleClass="module-root">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar-card">
+            <Label text="Ara:" styleClass="muted"/>
+            <TextField fx:id="searchField" promptText="plaka / araç / sürücü / durum" HBox.hgrow="ALWAYS"/>
+            <Button text="Yenile" onAction="#onRefresh" styleClass="ghost"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.72" styleClass="work-split">
+            <TableView fx:id="table">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colPlate" text="Plaka" prefWidth="105"/>
+                    <TableColumn fx:id="colVehicle" text="Araç" prefWidth="150"/>
+                    <TableColumn fx:id="colDriver" text="Sürücü" prefWidth="165"/>
+                    <TableColumn fx:id="colStartDate" text="Başlangıç" prefWidth="105"/>
+                    <TableColumn fx:id="colEndDate" text="Bitiş" prefWidth="105"/>
+                    <TableColumn fx:id="colStatus" text="Durum" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="form-scroll">
+                <VBox spacing="10" styleClass="form-panel card">
+                    <Label text="Araç Zimmet Formu" styleClass="section-title"/>
+                    <Label text="Araç" styleClass="field-label"/>
+                    <ComboBox fx:id="vehicleBox" maxWidth="Infinity" promptText="Araç seçin"/>
+                    <Label text="Sürücü" styleClass="field-label"/>
+                    <ComboBox fx:id="driverBox" maxWidth="Infinity" promptText="Sürücü seçin"/>
+
+                    <HBox spacing="10">
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Başlangıç" styleClass="field-label"/>
+                            <DatePicker fx:id="startDatePicker" promptText="Başlangıç tarihi"/>
+                        </VBox>
+                        <VBox spacing="5" HBox.hgrow="ALWAYS">
+                            <Label text="Bitiş" styleClass="field-label"/>
+                            <DatePicker fx:id="endDatePicker" promptText="Bitiş tarihi"/>
+                        </VBox>
+                    </HBox>
+
+                    <Label text="Durum" styleClass="field-label"/>
+                    <ComboBox fx:id="statusBox" promptText="Durum"/>
+                    <Label text="Notlar" styleClass="field-label"/>
+                    <TextArea fx:id="notesArea" promptText="Notlar" prefRowCount="4" wrapText="true"/>
+                    <FlowPane hgap="8" vgap="8">
+                        <Button text="Ekle" onAction="#onAdd" styleClass="primary"/>
+                        <Button text="Güncelle" onAction="#onUpdate" styleClass="primary"/>
+                        <Button text="Tamamla" onAction="#onComplete"/>
+                        <Button text="Sil" onAction="#onDelete" styleClass="danger"/>
+                        <Button text="Temizle" onAction="#onClear" styleClass="ghost"/>
+                    </FlowPane>
+                    <Label fx:id="msgLabel" wrapText="true" styleClass="form-message"/>
+                </VBox>
+            </ScrollPane>
+        </SplitPane>
+    </center>
+</BorderPane>
